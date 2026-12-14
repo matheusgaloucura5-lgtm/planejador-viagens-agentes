@@ -1,0 +1,20 @@
+# segredos
+.env
+.env.*
+
+# dependencias e logs
+node_modules/
+logs/
+*.log
+log-*.txt
+
+# resultados de pesquisas (dados pessoais)
+viagens/
+viagens-teste/
+painel/capturas/
+
+# configuracao local do Claude Code
+.claude/settings.local.json
+
+# perfil com endereco completo (so neste computador)
+perfil.local.md

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de Viagens</title>
+<link rel="icon" href="data:,">
+<script>
+  // aplica o tema salvo antes de pintar, para nao piscar
+  try { document.documentElement.dataset.tema = localStorage.getItem('painel.tema') === 'escuro' ? 'escuro' : 'claro'; } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha256-YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc=" crossorigin="">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<div class="app">
+  <aside class="menu" id="menu" aria-label="Menu principal"></aside>
+  <div class="coluna">
+    <header class="topo">
+      <nav class="migalhas" id="migalhas" aria-label="Você está em"></nav>
+      <button class="busca-btn" id="busca-abrir" type="button" aria-label="Buscar páginas e viagens" aria-keyshortcuts="Control+K" title="Buscar páginas e viagens (Ctrl+K)">
+        <i class="ti ti-search" aria-hidden="true"></i><span>Buscar páginas e viagens</span><kbd>Ctrl K</kbd>
+      </button>
+      <div class="topo-dir">
+        <div class="selo sync" id="sync" title="Última leitura do dados.json"><i></i><span id="sync-texto">Sincronizando</span></div>
+        <button class="btn-icone" id="tema-btn" type="button" aria-label="Alternar tema"><i class="ti ti-moon"></i></button>
+      </div>
+    </header>
+    <div class="faixa-sim no-print" id="faixa-sim" role="note" hidden><i class="ti ti-flask"></i><span><b>Modo simulação.</b> Agentes falsos e dados fictícios. Nada consome o limite do Claude.</span></div>
+    <div class="faixa-rolante mono no-print" id="faixa-viagem" role="note" hidden></div>
+    <main><div id="pagina" class="pagina" tabindex="-1"></div></main>
+  </div>
+</div>
+
+<div class="fundo-modal" id="busca-modal" role="dialog" aria-modal="true" aria-label="Busca">
+  <div class="modal modal-busca">
+    <input type="text" id="busca-input" placeholder="Procurar página ou viagem" autocomplete="off">
+    <div class="resultados" id="busca-resultados"></div>
+  </div>
+</div>
+<div class="fundo-modal centro" id="det-modal" role="dialog" aria-modal="true" aria-labelledby="det-titulo"><div class="modal" id="det-corpo"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha256-Hk4dIpcqOSb0hZjgyvFOP+cEmDXUKKNE/tT542ZbNQg=" crossorigin=""></script>
+<script src="js/util.js"></script>
+<script src="js/minimapa.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/progresso.js"></script>
+<script src="js/paginas/geral.js"></script>
+<script src="js/paginas/dayuse.js"></script>
+<script src="js/paginas/pesquisa.js"></script>
+<script src="js/paginas/resultado.js"></script>
+<script src="js/paginas/comprar.js"></script>
+<script src="js/mapa.js"></script>
+<script src="js/graficos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

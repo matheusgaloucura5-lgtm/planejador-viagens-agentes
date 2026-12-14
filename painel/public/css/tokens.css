@@ -1,0 +1,247 @@
+/* Design System "Pôster ousado" - tokens e classes mínimas.
+   Fonte da verdade: painel/PLANO-DESIGN.md. Vitrine: /design-system.html */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap');
+
+/* ---------- cores: claro (padrão) ---------- */
+:root,
+[data-tema="claro"] {
+  color-scheme: light;
+  --papel: #EDEDEA;
+  --superficie: #FFFFFF;
+  --superficie-2: #F6F6F3;
+  --tinta: #111111;
+  --tinta-2: #5A5A55;
+  --linha: #CFCFCA;
+  --destaque: #FF4D1F;          /* única cor viva; nunca como cor de texto */
+  --sobre-destaque: #111111;
+  --ok: #176E3B;                /* só em selos; escurecido por contraste */
+  --atencao: #7A5B00;           /* escurecido por contraste */
+  --erro: #B8241A;              /* escurecido por contraste */
+  --sobre-tinta-2: #B4B4AE;     /* texto secundário dentro de blocos --tinta */
+  /* menu lateral: no claro é um bloco --tinta */
+  --menu-fundo: var(--tinta);
+  --menu-texto: var(--papel);
+  --menu-texto-2: var(--sobre-tinta-2);
+  --menu-linha: var(--sobre-tinta-2);  /* linha acima do rodapé do menu */
+  --menu-ativo: var(--destaque);       /* barra do item ativo */
+  --menu-divisoria: transparent;       /* borda entre o menu e a página */
+}
+
+/* ---------- cores: escuro ---------- */
+[data-tema="escuro"] {
+  color-scheme: dark;
+  --papel: #0E0E0E;
+  --superficie: #1A1A1A;
+  --superficie-2: #232322;
+  --tinta: #F2F2EE;
+  --tinta-2: #9A9A94;
+  --linha: #2C2C2A;
+  --destaque: #FF5A2E;
+  --sobre-destaque: #111111;
+  --ok: #3DBE75;
+  --atencao: #E8B820;
+  --erro: #FF6B5E;
+  --sobre-tinta-2: #4F4F4A;
+  /* menu lateral: no escuro fica preto, sem inverter */
+  --menu-fundo: #000000;
+  --menu-texto: #F2F2EE;
+  --menu-texto-2: #9A9A94;
+  --menu-linha: #2C2C2A;
+  --menu-ativo: var(--destaque);
+  --menu-divisoria: var(--linha);      /* preto sobre --papel quase não se separa */
+}
+
+:root {
+  /* ---------- tipografia ---------- */
+  --fonte-display: 'Archivo', 'Arial Narrow', system-ui, sans-serif;
+  --fonte-texto: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fonte-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  --largura-display: 75%;
+  --peso-display: 800;
+  --peso-h3: 700;
+  --peso-texto: 400;
+  --peso-medio: 500;
+  --tracking-display: -0.02em;
+  --tracking-rotulo: 0.08em;
+  --altura-display: 0.9;
+  --altura-texto: 1.6;
+
+  --t-display-xl: clamp(56px, 7vw, 104px);
+  --t-display-l: 64px;
+  --t-display-m: 40px;
+  --t-h3: 22px;
+  --t-corpo: 15px;
+  --t-pequeno: 13px;
+  --t-rotulo: 11px;
+
+  /* ---------- grade e espaço (múltiplos de 4) ---------- */
+  --colunas: 12;
+  --calha: 16px;
+  --margem: 32px;
+  --e-1: 4px;
+  --e-2: 8px;
+  --e-3: 12px;
+  --e-4: 16px;
+  --e-6: 24px;
+  --e-8: 32px;
+  --e-12: 48px;
+  --e-16: 64px;
+
+  /* ---------- forma ---------- */
+  --borda-forte: 1.5px;
+  --borda-fina: 1px;
+  --barra-ativa: 4px;
+  --canto-card: 6px;
+  --canto-btn: 4px;
+  --canto-selo: 999px;
+  --deslocamento-hover: -2px;
+
+  /* ---------- movimento ---------- */
+  --dur-pagina: 180ms;
+  --dur-atraso-linha: 60ms;
+  --dur-contagem: 600ms;
+  --dur-hover: 120ms;
+  --dur-faixa: 40s;
+  --distancia-pagina: 16px;
+  --curva: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* A sombra dura usa --tinta, por isso é declarada onde o tema muda. */
+:root,
+[data-tema] { --sombra-dura: 4px 4px 0 var(--tinta); }
+
+@media (max-width: 720px) {
+  :root { --margem: 16px; --t-display-l: 48px; }
+}
+
+/* ---------- tipografia: classes ---------- */
+.display-xl, .display-l, .display-m {
+  margin: 0;
+  font-family: var(--fonte-display);
+  font-stretch: var(--largura-display);
+  font-weight: var(--peso-display);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-display);
+  line-height: var(--altura-display);
+  overflow-wrap: break-word;
+}
+.display-xl { font-size: var(--t-display-xl); }
+.display-l { font-size: var(--t-display-l); }
+.display-m { font-size: var(--t-display-m); font-variant-numeric: tabular-nums; }
+.h3 {
+  margin: 0;
+  font-family: var(--fonte-display);
+  font-weight: var(--peso-h3);
+  font-size: var(--t-h3);
+  line-height: 1.15;
+}
+.rotulo, .mono, .selo {
+  font-family: var(--fonte-mono);
+  font-weight: var(--peso-medio);
+  font-variant-numeric: tabular-nums;
+}
+.rotulo {
+  font-size: var(--t-rotulo);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-rotulo);
+  line-height: 1.4;
+}
+.mono { font-size: var(--t-pequeno); }
+
+/* ---------- selo ---------- */
+.selo {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--e-1) var(--e-2);
+  border: var(--borda-fina) solid currentColor;
+  border-radius: var(--canto-selo);
+  font-size: var(--t-rotulo);
+  line-height: 1;
+  letter-spacing: var(--tracking-rotulo);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--tinta);
+}
+.selo--ok { color: var(--ok); }
+.selo--atencao { color: var(--atencao); }
+.selo--antigo { color: var(--tinta-2); }
+.selo--erro { color: var(--erro); }
+
+/* ---------- botões ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-2);
+  min-height: 40px;
+  padding: var(--e-2) var(--e-4);
+  border: var(--borda-forte) solid var(--tinta);
+  border-radius: var(--canto-btn);
+  background: var(--tinta);
+  color: var(--papel);
+  font-family: var(--fonte-texto);
+  font-weight: 600;
+  font-size: var(--t-pequeno);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--dur-hover) var(--curva), box-shadow var(--dur-hover) var(--curva);
+}
+.btn:hover {
+  transform: translate(var(--deslocamento-hover), var(--deslocamento-hover));
+  box-shadow: var(--sombra-dura);
+}
+.btn:active { transform: none; box-shadow: none; }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn--destaque { background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque); }
+.btn--secundario { background: transparent; color: var(--tinta); }
+
+/* ---------- card ---------- */
+.card {
+  background: var(--superficie);
+  color: var(--tinta);
+  border: var(--borda-forte) solid var(--tinta);
+  border-radius: var(--canto-card);
+  padding: var(--e-6);
+  min-width: 0;
+}
+a.card, .card--clicavel {
+  cursor: pointer;
+  transition: transform var(--dur-hover) var(--curva), box-shadow var(--dur-hover) var(--curva);
+}
+a.card:hover, .card--clicavel:hover {
+  transform: translate(var(--deslocamento-hover), var(--deslocamento-hover));
+  box-shadow: var(--sombra-dura);
+}
+
+/* ---------- KPI ---------- */
+.kpi {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--e-3);
+  min-width: 0;
+  padding: var(--e-4);
+  background: var(--superficie);
+  color: var(--tinta);
+  border: var(--borda-forte) solid var(--tinta);
+  border-radius: var(--canto-card);
+}
+.kpi--tinta { background: var(--tinta); color: var(--papel); }
+.kpi--destaque { background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque); }
+
+:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
+
+/* ---------- movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-pagina: 0s;
+    --dur-atraso-linha: 0s;
+    --dur-contagem: 0s;
+    --dur-hover: 0s;
+    --dur-faixa: 0s;
+    --distancia-pagina: 0px;
+  }
+}
