@@ -109,8 +109,8 @@ Devolva ao coordenador **só as três indicações finais, com preço total e li
 ## Etapa final: conferência no navegador
 
 Na etapa final, se o Chrome estiver conectado, conferir no navegador o preço real e o cancelamento das
-indicações para as datas exatas. Considerar o comprimento do carro do `perfil.md` na vaga (Polo 2024, 4,07 m)
-e perguntar ao anfitrião quando o anúncio não informar.
+indicações para as datas exatas. O perfil é sem carro próprio: priorizar lugar fácil de chegar a pé, de ônibus ou
+de Uber. Só conferir a vaga de garagem quando a viagem for com carro alugado.
 
 ## Regras
 
