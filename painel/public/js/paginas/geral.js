@@ -98,7 +98,7 @@
           <div class="campo"><label for="f-pessoas">${num}Quantas pessoas</label><input type="number" id="f-pessoas" name="pessoas" min="1" max="20" value="2" required></div>
           <div class="campo"><label for="f-perfil">Perfil</label><select id="f-perfil" name="perfil"><option>casal</option><option>amigos</option><option>família</option><option>família com crianças</option><option>sozinho</option></select></div>
           <div class="campo"><label for="f-orc">${num}Orçamento total (R$)</label><input type="number" id="f-orc" name="orcamento" min="1" max="1000000" step="any" value="1500" required></div>
-          <div class="campo" data-so="viagem bate_volta"><span class="rotulo-campo">${num}Transporte</span><div class="opcoes">${radio('transporte', [['carro', 'Carro próprio'], ['onibus', 'Ônibus'], ['aviao', 'Avião (Confins)']])}</div>
+          <div class="campo" data-so="viagem bate_volta"><span class="rotulo-campo">${num}Transporte</span><div class="opcoes">${radio('transporte', [['carro', 'Uber ou carro alugado'], ['onibus', 'Ônibus'], ['aviao', 'Avião (Confins)']])}</div>
             <label class="marcar" id="l-onibus"><input type="checkbox" name="aceita_onibus"> Topo ir de ônibus também</label></div>
           <div class="campo larga" data-so="viagem"><span class="rotulo-campo">${num}Distância máxima</span><div class="opcoes">${radio('distancia', [['bate_volta', 'Bate-volta (até 2h)'], ['fim_de_semana', 'Fim de semana (até 4h)'], ['feriado', 'Feriado (até 7h)'], ['ferias', 'Férias (qualquer)']])}</div></div>
           <div class="campo larga"><span class="rotulo-campo">${num}Estilo (marque vários)</span><div class="opcoes">${est}</div></div>

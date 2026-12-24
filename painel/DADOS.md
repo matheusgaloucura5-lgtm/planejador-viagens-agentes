@@ -204,7 +204,7 @@ Os `.md` só dizem baixo, médio ou alto. O número é derivado desta tabela.
 
 | Campo | Tipo | Exemplo |
 |---|---|---|
-| `tipo`, `nome` | texto | `"carro"`, `"Carro próprio"` |
+| `tipo`, `nome` | texto | `"carro"`, `"Uber ou carro alugado"` |
 | `total` | número ou `null` | `150` (usado no orçamento; ônibus usa o máximo) |
 | `total_min`, `total_max` | número ou `null` | `150`, `270` |
 | `tempo_min` | minutos ou `null` | `120` (por trecho) |
@@ -575,8 +575,8 @@ Todos os campos estão sempre presentes (`null` ou `[]` quando não há dado), e
 | `preco_crianca` | R$ por criança na `data`; `0` = não paga | `45` |
 | `crianca_faixa` | texto | `"6 a 12 anos; até 5 não paga"` |
 | `preco_obs` | texto (mudança em fim de semana ou feriado) | `"Feriado: R$ 110"` |
-| `total_grupo` | entradas de todo o grupo, sem combustível | `180` |
-| `combustivel` | R$, ida e volta | `35.17` |
+| `total_grupo` | entradas de todo o grupo, sem transporte | `180` |
+| `combustivel` | custo de ida e volta de Uber ou carro alugado, em R$ (o nome da chave foi mantido) | `35.17` |
 | `custo_total` | `total_grupo` + `combustivel` + pedágio; `null` se faltar parcela | `215.17` |
 | `preco_status` | `confirmado`/`estimativa`/`antigo`/`null` | `"estimativa"` |
 | `inclui[]` | códigos: `piscina`, `almoco`, `cafe`, `bebidas`, `cachoeira`, `trilha`, `area_kids`, `quarto`, `estacionamento` (só o que a fonte confirma) | `["piscina","almoco"]` |

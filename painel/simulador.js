@@ -78,11 +78,11 @@ function planoDayUse() {
   const sub = cat.transporte + cat.passeios;
   cat.reserva = Math.round(sub * 0.1);
   const base = sub + cat.reserva;
-  d.transporte = { opcoes: [{ tipo: 'carro', nome: 'Carro próprio', total: cat.transporte, tempo_min: o.minutos, viavel: true, preco_status: 'estimativa', pros: [], contras: [] }], recomendado: 'carro', recomendacao_texto: 'Fictício', locomocao_destino: [] };
+  d.transporte = { opcoes: [{ tipo: 'carro', nome: 'Uber ou carro alugado', total: cat.transporte, tempo_min: o.minutos, viavel: true, preco_status: 'estimativa', pros: [], contras: [] }], recomendado: 'carro', recomendacao_texto: 'Fictício', locomocao_destino: [] };
   d.orcamento = {
     teto, base, pessimista: base, subtotal_base: sub, reserva_base: cat.reserva, folga_base: teto - base, folga_pessimista: teto - base, categorias: cat,
     itens: [{ categoria: 'passeios', item: 'Entradas (fictício)', base: cat.passeios, pessimista: cat.passeios, preco_status: 'estimativa' },
-      { categoria: 'transporte', item: 'Combustível (fictício)', base: cat.transporte, pessimista: cat.transporte, preco_status: 'estimativa' }],
+      { categoria: 'transporte', item: 'Uber ou aluguel (fictício)', base: cat.transporte, pessimista: cat.transporte, preco_status: 'estimativa' }],
     gasto_por_dia: [{ data: d.briefing.datas[0], total: cat.passeios }]
   };
   d.roteiro = []; d.eventos = []; d.pendencias = []; d.levar = []; d.confianca_precos = 0;
@@ -110,7 +110,7 @@ function plano() {
     indicacoes: [{ selo: 'economica', nome: 'Pousada Teste', total_min: cat.hospedagem, total_max: cat.hospedagem, link: 'https://example.com/pousada' }],
     confirmar_preco: [], alertas: ['Dados fictícios']
   };
-  d.transporte = { opcoes: [{ tipo: 'carro', nome: 'Carro próprio', total: cat.transporte, tempo_min: escolhido.minutos, viavel: true, preco_status: 'estimativa', pros: [], contras: [] }], recomendado: 'carro', recomendacao_texto: 'Fictício', locomocao_destino: [] };
+  d.transporte = { opcoes: [{ tipo: 'carro', nome: 'Uber ou carro alugado', total: cat.transporte, tempo_min: escolhido.minutos, viavel: true, preco_status: 'estimativa', pros: [], contras: [] }], recomendado: 'carro', recomendacao_texto: 'Fictício', locomocao_destino: [] };
   d.roteiro = dias.flatMap(data => ['manha', 'tarde', 'noite'].map((periodo, i) => ({
     data, periodo, atividade: `Atividade de teste (${periodo})`, local: escolhido.nome, custo: i === 1 ? porDia : 0,
     itens: i === 1 ? [{ nome: 'Item fictício', custo: porDia }] : [], chuva_nivel: 'medio', chuva_risco: 0.5, plano_b: 'Plano B fictício', precisa_reservar: false, lugares: []

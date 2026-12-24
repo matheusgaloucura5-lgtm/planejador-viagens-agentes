@@ -16,7 +16,7 @@ O coordenador te passa:
 - o caminho do `00-briefing.md` (leia o arquivo primeiro)
 - o modo: **A** (avaliar só o destino informado), **B** (sugerir) ou **C** (sugerir e incluir o destino informado no ranking)
 - os pesos da nota (padrão: distância 25%, custo 25%, estilo 25%, clima 15%, variedade 10%)
-- o `perfil.md`, na raiz do projeto (endereço de partida, consumo e combustível; leia sempre)
+- o `perfil.md`, na raiz do projeto (endereço de partida e como se desloca; leia sempre)
 
 ## Como pesquisar
 

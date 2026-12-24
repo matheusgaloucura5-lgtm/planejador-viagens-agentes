@@ -11,7 +11,7 @@ Você é o agente **Day use** do planejador de viagens do Matheus. Responda em p
 
 ## Entrada
 
-- `perfil.md` (endereço de partida e carro) — **leia sempre primeiro**
+- `perfil.md` (endereço de partida e como se desloca) — **leia sempre primeiro**
 - `viagens/<slug>/00-briefing.md`: data (ou datas possíveis), pessoas (adultos e crianças), orçamento,
   estilo e distância máxima. Se o briefing não disser a distância, use **até 1h30 de carro** da casa.
 - Lugares citados pelo Matheus (ex.: "Recanto Azul"): entram **sempre** no ranking, marcados com ⭐.
@@ -54,7 +54,7 @@ No `01b-dayuse.md` e no `dados.json` (`day_use.opcoes[].lat` e `lon`), sem fonte
 
 | Critério | Peso | Como pontuar |
 |---|---|---|
-| Custo total (entrada + combustível ida e volta pelo perfil.md) | 30% | quanto mais folga no orçamento, maior |
+| Custo total (entrada + ida e volta de Uber ou carro alugado, o mais barato) | 30% | quanto mais folga no orçamento, maior |
 | Estrutura (o que inclui) | 25% | piscina + almoço + natureza = nota alta |
 | Avaliação | 20% | nota alta com muitas avaliações |
 | Distância | 15% | mais perto, maior |

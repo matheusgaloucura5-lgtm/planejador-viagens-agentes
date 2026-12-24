@@ -86,7 +86,7 @@
       tipo: 'day_use', nome: o.nome, dest: podeEscolher ? o.nome : null, classe: o.escolhido ? 'escolhido' : '',
       marcas: `<span class="pilula ind">${esc(o.pos)}º lugar</span>${estrela(o.citado)}${escolhido(o)}<span class="pilula">${esc([TIPOS[o.tipo] || o.tipo, o.cidade].filter(Boolean).join(' · '))}</span>`,
       preco: `<div><div class="preco" style="margin:0">${total} ${P.statusPreco(o.preco_status)}</div>
-        <div class="mudo pequeno">entradas do grupo · com combustível: <b>${num(o.custo_total) ? brl(o.custo_total) : 'a confirmar'}</b>${num(o.combustivel) ? ` (${brl(o.combustivel)} de combustível)` : ''}</div></div>`,
+        <div class="mudo pequeno">entradas do grupo · com transporte: <b>${num(o.custo_total) ? brl(o.custo_total) : 'a confirmar'}</b>${num(o.combustivel) ? ` (${brl(o.combustivel)} de combustível)` : ''}</div></div>`,
       endereco: o.endereco, lugar: { ponto: o, busca: busca(o) }, botoes: botoes(o), extra,
       mini: mini(d, o),
       foto: P.fotoDe(fotos, 'day_use', o.nome), tituloOnde: 'Onde comprar', links: o.onde_comprar
@@ -98,10 +98,10 @@
       <td class="titulo"><b>${esc(o.pos)}º ${esc(o.nome)}</b> ${estrela(o.citado)} ${escolhido(o)}</td>
       <td class="num" data-rot="Nota">${dec(o.nota_final)}</td>
       <td class="num" data-rot="Entradas">${num(o.total_grupo) ? preco(o.total_grupo) : '-'}</td>
-      <td class="num" data-rot="Com combustível">${num(o.custo_total) ? brl(o.custo_total) : '-'}</td>
+      <td class="num" data-rot="Com transporte">${num(o.custo_total) ? brl(o.custo_total) : '-'}</td>
       <td data-rot="Na data">${abre(o, null)}</td>
       <td class="num" data-rot="Avaliação">${o.avaliacao && num(o.avaliacao.nota) ? dec(o.avaliacao.nota) + ' de 5' : '-'}</td></tr>`).join('');
-    return `<div class="card entra"><h3>Ranking</h3><div class="tabela-rolagem"><table class="vira-cards du-resumo"><thead><tr><th>Lugar</th><th class="num">Nota</th><th class="num">Entradas do grupo</th><th class="num">Com combustível</th><th>Na data</th><th class="num">Avaliação</th></tr></thead><tbody>${linhas}</tbody></table></div></div>`;
+    return `<div class="card entra"><h3>Ranking</h3><div class="tabela-rolagem"><table class="vira-cards du-resumo"><thead><tr><th>Lugar</th><th class="num">Nota</th><th class="num">Entradas do grupo</th><th class="num">Com transporte</th><th>Na data</th><th class="num">Avaliação</th></tr></thead><tbody>${linhas}</tbody></table></div></div>`;
   }
 
   function complementos(du) {

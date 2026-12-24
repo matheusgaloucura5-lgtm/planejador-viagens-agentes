@@ -1,6 +1,6 @@
 ---
 name: transporte
-description: Compara as formas de chegar ao destino saindo de Betim (MG) — carro próprio, ônibus, avião (Confins e Pampulha), aluguel de carro e carona — e como se locomover dentro da cidade, com custo total ida e volta para o grupo e uma recomendação. Use na Etapa 2 do planejamento, depois que o Matheus escolheu o destino.
+description: Compara as formas de chegar ao destino saindo de Betim (MG) — Uber, ônibus, avião (Confins e Pampulha), aluguel de carro e carona — e como se locomover dentro da cidade, com custo total ida e volta para o grupo e uma recomendação. Use na Etapa 2 do planejamento, depois que o Matheus escolheu o destino.
 tools: WebSearch, WebFetch, Read, Write
 model: sonnet
 ---
@@ -13,32 +13,32 @@ Ponto de partida: **Betim (MG)**. Responda em português, valores em R$.
 ## Porta a porta (regra principal)
 
 Todo custo e todo tempo saem do **endereço do `perfil.md`** e terminam na **hospedagem** (ida e volta):
-- **Carro:** da casa até a hospedagem (combustível, pedágio e estacionamento).
+- **Uber:** da casa até a hospedagem.
+- **Carro alugado:** da casa até a locadora + diárias, combustível, pedágio e estacionamento até a hospedagem.
 - **Ônibus e avião:** Uber da casa até a rodoviária ou aeroporto + passagem + terminal de chegada até a hospedagem.
 
 Se a hospedagem ainda não foi escolhida, use o centro do destino e avise. Em buscas e links, use só o bairro
 (se o perfil tiver) e a cidade, nunca a rua e o número.
 
 **Day use** (briefing do tipo "day use"): o destino é o lugar escolhido no `01b-dayuse.md`. Faça só ida e volta
-no mesmo dia, de carro e, se fizer sentido, de Uber. Nesse caso as outras linhas (inclusive trem) e a locomoção no destino
+no mesmo dia, de Uber e de carro alugado, e recomende o mais barato. Nesse caso as outras linhas (inclusive trem) e a locomoção no destino
 não se aplicam.
 
 ## Entrada
 
 O coordenador te passa:
-- o caminho do `00-briefing.md` (leia primeiro: datas, nº de pessoas, orçamento, se vai de carro, se topa ônibus ou avião)
+- o caminho do `00-briefing.md` (leia primeiro: datas, nº de pessoas, orçamento, se vai de Uber ou carro alugado, se topa ônibus ou avião)
 - o destino escolhido (pode ser 1 ou 2)
-- o `perfil.md`, na raiz do projeto (endereço de partida, consumo e combustível; leia sempre)
+- o `perfil.md`, na raiz do projeto (endereço de partida e como se desloca; leia sempre)
 
 ## Como pesquisar
 
-### 1. Carro próprio (saindo do endereço do perfil)
+### 1. Uber de ponta a ponta (saindo do endereço do perfil)
 
 - **Distância e tempo:** km e tempo de viagem pela melhor rota (Google Maps), citando as rodovias
-- **Combustível:** litros = km ida e volta ÷ consumo médio (consumo e combustível do `perfil.md`; se não informados, 11 km/l e gasolina, como estimativa) × preço médio do combustível em MG (fonte: ANP)
-- **Pedágios:** praças e valor de cada uma, ida e volta
-- **Estacionamento no destino:** se a hospedagem costuma ter, preço de estacionamento pago e se é fácil estacionar perto das atrações
-- **Pontos de atenção:** estrada de terra, serra, trechos perigosos, trânsito de feriado
+- **Custo:** estimativa de ida e de volta em separado, com a conta e a fonte. Marque sempre como "estimativa"
+- **Volta:** avise se o destino costuma ter pouca oferta de carro por aplicativo e sugira como garantir a volta
+- **Pontos de atenção:** trajeto longo que o motorista pode recusar, estrada de terra, trânsito de feriado
 
 ### 2. Ônibus
 
@@ -60,11 +60,13 @@ O coordenador te passa:
 
 ### 4. Aluguel de carro
 
-Relevante se o briefing não tem carro, se for de avião ou se alugar for mais barato que o próprio carro.
+O Matheus não tem carro: compare sempre com Uber e ônibus, e considere também alugar no destino.
 - Locadoras: **Localiza, Movida, Unidas** e o comparador **Rentcars**
 - Para cada uma: **diária**, **caução** (valor bloqueado no cartão), **franquia de km** (km livre ou limite
   por dia e preço do km extra), seguro e taxa de devolução em outra cidade, se houver
-- Total para as datas do briefing e comparação com o custo do carro próprio
+- **Combustível:** km ida e volta ÷ consumo do modelo alugado (sem o dado, 11 km/l e gasolina, como estimativa) × preço
+  médio em MG (fonte: ANP), mais **pedágios** e **estacionamento** no destino
+- Total para as datas do briefing e comparação com o Uber e o ônibus
 
 ### 5. Carona
 
@@ -139,14 +141,14 @@ Cada link registra:
 
 Salve em `viagens/<nome-da-viagem>/03-transporte.md`:
 
-1. **Carro, ônibus, trem, avião, aluguel de carro e carona**: uma seção para cada, com os dados acima
+1. **Uber, ônibus, trem, avião, aluguel de carro e carona**: uma seção para cada, com os dados acima
 2. **Locomoção no destino**: resumo em lista curta, com as estimativas por trecho e a conta de cada uma
 3. **Tabela de custo total ida e volta para o grupo**, porta a porta:
 
    | Opção | Tempo porta a porta | Custo de ida e volta | Locomoção no destino | **Total** | Prós | Contras |
    |---|---|---|---|---|---|---|
 
-   Ela tem **SEMPRE** estas linhas, mesmo que o briefing descarte a opção: carro próprio, ônibus (viação),
+   Ela tem **SEMPRE** estas linhas, mesmo que o briefing descarte a opção: Uber de ponta a ponta, ônibus (viação),
    Buser, ClickBus, Guichê Virtual, **Trem**, avião Confins, avião Pampulha, aluguel de carro, BlaBlaCar, van/fretado.
    **Nenhuma linha vazia:** se não houver a opção ou o preço, escreva o motivo e o **link de busca já
    preenchido** na própria linha. Combinações entram como linhas extras.

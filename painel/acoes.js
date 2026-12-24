@@ -20,7 +20,7 @@ const RE_RESERVADO = /^(con|prn|aux|nul|com[0-9]|lpt[0-9])$/;
 const RE_TEXTO_LUGAR = /^[\p{L}\p{M}\p{N} .,'’()\/-]{2,80}$/u;
 
 const PERFIS_GRUPO = ['casal', 'amigos', 'família', 'família com crianças', 'sozinho'];
-const TRANSPORTES = { carro: 'Carro próprio', onibus: 'Ônibus', aviao: 'Avião (saindo de Confins)' };
+const TRANSPORTES = { carro: 'Uber ou carro alugado', onibus: 'Ônibus', aviao: 'Avião (saindo de Confins)' };
 const DISTANCIAS = {
   bate_volta: ['Bate-volta (até 2h de Betim)', 2], fim_de_semana: ['Fim de semana (até 4h de Betim)', 4],
   feriado: ['Feriado prolongado (até 7h de Betim)', 7], ferias: ['Férias (qualquer distância, inclusive voo)', null]
@@ -243,7 +243,7 @@ Data do briefing: ${br(b.criado_em)} (preenchido pelo painel)
 | Data | ${br(b.datas[0])} |
 | Pessoas | ${b.pessoas} (${b.perfil}) |
 | Orçamento total | R$ ${b.orcamento.toLocaleString('pt-BR')} |
-| Transporte | Carro próprio |
+| Transporte | Uber ou carro alugado |
 | Distância máxima | até 1h30 de carro |
 | Estilo | ${b.estilos.map(e => ESTILOS[e]).join(', ')} |
 | Prioridade | ${NOMES_PRIORIDADE[b.prioridade]} |

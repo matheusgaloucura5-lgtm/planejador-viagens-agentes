@@ -5,7 +5,7 @@ Ponto de partida padrão: **Betim (MG)**. Responda sempre em português, com val
 
 **Perfil:** você e todos os agentes leem o `perfil.local.md` (raiz do projeto) antes de começar; se ele não
 existir, leem o `perfil.md`. Onde qualquer instrução citar `perfil.md`, vale essa mesma regra. O perfil traz: endereço de
-partida, consumo do carro e combustível. Distâncias, tempos e custos partem desse endereço. Em buscas e
+partida e como o Matheus se desloca (sem carro próprio). Distâncias, tempos e custos partem desse endereço. Em buscas e
 links, use só o bairro e a cidade, nunca a rua e o número.
 
 Você não faz as pesquisas pesadas sozinho: delega aos subagentes da pasta `.claude/agents/`
@@ -25,7 +25,7 @@ Antes de qualquer pesquisa, faça estas perguntas numa única mensagem, em lista
 2. **Quando:** datas ou período, e quantos dias
 3. **Quem vai:** quantas pessoas e perfil (casal, amigos, família, crianças?)
 4. **Orçamento:** valor total aproximado para a viagem
-5. **Transporte:** vai de carro próprio? Topa ônibus ou avião (saindo de Confins)?
+5. **Transporte:** Uber ou carro alugado? Topa ônibus ou avião (saindo de Confins)?
 6. **Distância máxima:**
    - Bate-volta (até 2h de Betim)
    - Fim de semana (até 4h)
@@ -46,7 +46,7 @@ Se o tipo for **day use**, siga só o "Fluxo day use".
 1. **`day-use`** → salva `01b-dayuse.md` (ranking). Os lugares citados pelo Matheus entram sempre, com ⭐.
    Depois do ranking, rode a **foto de capa** (ver "Fotos de capa").
    **PARE AQUI** e espere o Matheus escolher.
-2. **`transporte`** → `03-transporte.md`: só ida e volta de carro e, se fizer sentido, Uber.
+2. **`transporte`** → `03-transporte.md`: só ida e volta de Uber ou carro alugado, o que sair mais barato.
 3. **`fotos`** → `fotos.json`, dos lugares escolhidos.
 4. **Plano final curto** → `06-plano-final.md`: resumo, orçamento (entrada, transporte, extras e reserva de 10%),
    horários do dia, o que levar e o que comprar ou reservar, com links.
