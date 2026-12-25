@@ -9,7 +9,7 @@
   const NIVEL = { baixo: 'baixa', medio: 'média', alto: 'alta' };
 
   let graficos = [], desmontaMapa = null, pagina = null, dados = null, cenario = 'base';
-  // na Visao geral e no Orcamento o unico laranja grande e o bloco da folga: os outros focos ficam em tinta ou bem pequenos
+  // na Visao geral e no Orcamento o unico destaque grande e o bloco da folga: os outros focos ficam em tinta ou bem pequenos
   const sobrio = () => pagina === 'visao-geral' || pagina === 'orcamento';
 
   const num = v => typeof v === 'number' && isFinite(v) ? v : null;
@@ -86,7 +86,7 @@
     grid: { display: grade, color: css('--linha') }, border: { display: false },
     ticks: Object.assign({ color: css('--tinta-2'), font: fonte() }, fmt ? { callback: v => brl(v), maxTicksLimit: 5 } : {})
   });
-  // indices do maior valor (o "em foco", em laranja)
+  // indices do maior valor (o "em foco", na cor de destaque)
   const maiores = v => { const m = Math.max(...v.map(x => num(x) || 0)); return v.map(x => m > 0 && num(x) === m); };
   // valor escrito na ponta de cada barra horizontal
   const rotulosBarra = {
@@ -98,7 +98,7 @@
       ctx.restore();
     }
   };
-  // barras retas; a em foco e laranja com contorno em tinta (o laranja sozinho tem pouco contraste no fundo claro)
+  // barras retas; a em foco usa --destaque com contorno em tinta
   const barrasH = (rotulos, valores, foco, dica, apagada = []) => {
     const tinta = css('--tinta'), cinza = css('--tinta-2');
     const emFoco = sobrio() ? tinta : css('--destaque'), resto = sobrio() ? cinza : tinta;
@@ -308,7 +308,7 @@
         b.classList.toggle('maximo', `${b.dataset.i}:${b.dataset.p}` === primeira);
       });
     };
-    // o bloco sob o ponteiro vira o foco (laranja); sem ponteiro, o foco e o maior valor
+    // o bloco sob o ponteiro vira o foco; sem ponteiro, o foco e o maior valor
     const foca = b => {
       piso.classList.toggle('tem-foco', !!b);
       el.querySelectorAll('.bloco').forEach(x => x.classList.toggle('foco', x === b));

@@ -77,6 +77,9 @@
       <div class="pequeno ${o.ate ? '' : 'mudo'}"><i class="ti ti-calendar-due" aria-hidden="true"></i> ${prazoTexto(o.ate, datas)}</div></div>`;
   }
 
+  // a visao geral mostra as mesmas tarefas e as mesmas marcacoes
+  P.compras = { grupos, chave: chaveFeito, feito, marca, prazo: prazoTexto };
+
   P.paginas['comprar'] = {
     titulo: 'Comprar e reservar', icone: 'ti-shopping-cart', secao: 'Resultado', minEtapa: 2,
     libera: d => P.dayUseEscolhidos(d).length > 0,   // day use pula as etapas 2 e 3

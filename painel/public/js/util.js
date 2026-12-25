@@ -92,14 +92,36 @@ P.animarNumeros = raiz => {
 };
 P.conta = (valor, fmt, dec) => `<span data-conta="${valor == null ? '' : P.esc(valor)}" data-fmt="${fmt || 'int'}" ${dec ? `data-dec="${dec}"` : ''}>${valor == null ? '-' : ''}</span>`;
 
-// bloco laranja da folga (um por tela). Sem dado, o bloco fica neutro.
+// bloco de destaque da folga (um por tela). Sem dado, o bloco fica neutro.
 P.blocoFolga = (folga, sub) => {
   const situacao = folga == null ? 'sem dado ainda' : folga < 0 ? 'estouro: acima do teto' : folga === 0 ? 'exatamente no teto' : 'abaixo do teto';
   return `<div class="kpi ${folga == null ? '' : 'kpi--destaque'} entra" id="kpi-folga"><span class="rotulo">Folga</span><span class="kpi-num">${P.conta(folga, 'folga')}</span><span class="mono">${P.esc(sub ? situacao + ' · ' + sub : situacao)}</span></div>`;
 };
 
 // cards entram em sequencia (40 ms)
-P.sequencia = raiz => raiz.querySelectorAll('.entra').forEach((el, i) => el.style.setProperty('--i', i));
+// o que esta abaixo da tela so entra quando aparece; sem suporte, tudo ja nasce visivel
+const olho = !P.reduzMovimento && 'IntersectionObserver' in window ? new IntersectionObserver(l => {
+  l.filter(e => e.isIntersecting).forEach((e, n) => { e.target.style.setProperty('--i', n); e.target.classList.remove('espera'); olho.unobserve(e.target); });
+}, { rootMargin: '0px 0px -40px' }) : null;
+P.sequencia = raiz => {
+  let i = 0;
+  raiz.querySelectorAll('.entra').forEach(el => {
+    if (!olho || el.getBoundingClientRect().top < window.innerHeight) el.style.setProperty('--i', olho ? Math.min(i++, 8) : 0);
+    else { el.classList.add('espera'); olho.observe(el); }
+  });
+};
+P.icone = n => `<i class="ti ti-${n}" aria-hidden="true"></i>`;
+P.nota = n => n == null || isNaN(n) ? '-' : Number(n).toFixed(1).replace('.', ',');
+P.isoLocal = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+P.dias = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
+// quanto falta: { n, texto } | null sem datas
+P.contagem = datas => {
+  if (!datas || !datas[0]) return null;
+  const h = P.isoLocal(new Date()), fim = datas[1] || datas[0], n = P.dias(h, datas[0]);
+  const total = P.dias(datas[0], fim) + 1;
+  return n > 0 ? { n, texto: n === 1 ? 'dia para sair' : 'dias para sair' } : h > fim ? { n: null, texto: 'Essa viagem já foi' } : total === 1 ? { n: null, texto: 'É hoje', agora: true } : { n: 1 - n + 'º', texto: `dia de ${total}`, agora: true };
+};
+P.periodo = datas => !datas || !datas[0] ? 'Datas a definir' : datas[1] && datas[1] !== datas[0] ? `${P.data(datas[0])} a ${P.data(datas[1])}` : P.data(datas[0]);
 
 // o foco entra no modal ao abrir e volta para onde estava ao fechar
 let focoAntes = null;

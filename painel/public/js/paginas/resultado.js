@@ -31,7 +31,7 @@
     },
     depois(el, d) {
       const o = d.orcamento; if (!o) return;
-      // o bloco laranja acompanha o cenario escolhido
+      // o bloco de destaque acompanha o cenario escolhido
       const folgaBloco = cen => {
         const atual = el.querySelector('#kpi-folga'); if (!atual) return;
         const p = cen === 'pessimista', caixa = document.createElement('div');

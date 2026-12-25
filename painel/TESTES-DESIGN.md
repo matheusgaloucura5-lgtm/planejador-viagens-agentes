@@ -1,5 +1,7 @@
 # Testes de design (D4 e complemento) - 13/12/2026
 
+> Este relatório é do visual anterior. Em 25/12/2026 o painel ganhou o visual "daqui" (ver `PLANO-DESIGN.md`).
+
 Testado em simulação, porta 3748, com cópias de `fds-marco-2027` e viagens de teste (viagem e day use),
 no Chrome sem janela em 1440px e 390px, nos temas claro (1440) e escuro (390), com os dois temas em mapa,
 Orçamento e card "Agentes ao vivo". O Claude de verdade não foi chamado. Nenhum código foi alterado.

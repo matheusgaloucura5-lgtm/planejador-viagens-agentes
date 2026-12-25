@@ -379,6 +379,7 @@
   P.contatoHtml = contatoHtml;
   P.botoesMapa = botoesMapa;
   P.fotoDe = fotoDe;
+  P.urlFoto = urlFoto;
   P.nomeNorm = norm;
   P.precoLink = precoLink;
 })();

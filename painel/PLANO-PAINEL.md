@@ -34,7 +34,7 @@ a não ser quando uma etapa pedir.
 
 **Tema claro**
 - Fundo cinza bem claro `#F3F3F1`, cards brancos, sem vidro.
-- **Uma cor de destaque:** laranja `#D85A30`.
+- **Cores, letras e movimento:** ver `PLANO-DESIGN.md` (visual "daqui", 25/12/2026).
 - Texto principal `#1F1F1F`, secundário `#6B6B6B`.
 
 **Comum aos dois**

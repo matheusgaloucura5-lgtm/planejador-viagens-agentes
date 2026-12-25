@@ -1,84 +1,88 @@
-/* Design System "Pôster ousado" - tokens e classes mínimas.
+/* Design System "daqui": agua do canion (claro) e luz de lampiao (escuro).
    Fonte da verdade: painel/PLANO-DESIGN.md. Vitrine: /design-system.html */
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Literata:opsz,wght@7..72,400..700&display=swap');
 
-/* ---------- cores: claro (padrão) ---------- */
+/* ---------- cores: claro (planejar) ---------- */
 :root,
 [data-tema="claro"] {
   color-scheme: light;
-  --papel: #EDEDEA;
+  --papel: #FFFFFF;
   --superficie: #FFFFFF;
-  --superficie-2: #F6F6F3;
-  --tinta: #111111;
-  --tinta-2: #5A5A55;
-  --linha: #CFCFCA;
-  --destaque: #FF4D1F;          /* única cor viva; nunca como cor de texto */
-  --sobre-destaque: #111111;
-  --ok: #176E3B;                /* só em selos; escurecido por contraste */
-  --atencao: #7A5B00;           /* escurecido por contraste */
-  --erro: #B8241A;              /* escurecido por contraste */
-  --sobre-tinta-2: #B4B4AE;     /* texto secundário dentro de blocos --tinta */
-  /* menu lateral: no claro é um bloco --tinta */
-  --menu-fundo: var(--tinta);
-  --menu-texto: var(--papel);
-  --menu-texto-2: var(--sobre-tinta-2);
-  --menu-linha: var(--sobre-tinta-2);  /* linha acima do rodapé do menu */
-  --menu-ativo: var(--destaque);       /* barra do item ativo */
-  --menu-divisoria: transparent;       /* borda entre o menu e a página */
+  --superficie-2: #EFF7F5;
+  --tinta: #0D2320;
+  --tinta-2: #52665F;
+  --linha: #D5E1DE;
+  --acao: #0A6E66;              /* botoes, selecionado, links de acao */
+  --acao-2: #07504A;            /* hover */
+  --sobre-acao: #FFFFFF;
+  --suave: #E4F3F0;
+  --destaque: #0A6E66;          /* bloco principal: um por tela */
+  --sobre-destaque: #FFFFFF;
+  --ok: #176E3B;
+  --atencao: #7A5B00;
+  --erro: #A12D14;
+  --sobre-tinta-2: #A9C0BA;
+  --menu-fundo: #0C1A17;        /* blocos sempre escuros: tooltip, cartaz */
+  --menu-texto: #F1F2EC;
+  --menu-texto-2: #A9B9B3;
+  --menu-divisoria: transparent;
+  --sombra: 0 10px 34px #06231e24;
 }
 
-/* ---------- cores: escuro ---------- */
+/* ---------- cores: escuro (a viagem) ---------- */
 [data-tema="escuro"] {
   color-scheme: dark;
-  --papel: #0E0E0E;
-  --superficie: #1A1A1A;
-  --superficie-2: #232322;
-  --tinta: #F2F2EE;
-  --tinta-2: #9A9A94;
-  --linha: #2C2C2A;
-  --destaque: #FF5A2E;
-  --sobre-destaque: #111111;
-  --ok: #3DBE75;
-  --atencao: #E8B820;
-  --erro: #FF6B5E;
-  --sobre-tinta-2: #4F4F4A;
-  /* menu lateral: no escuro fica preto, sem inverter */
-  --menu-fundo: #000000;
-  --menu-texto: #F2F2EE;
-  --menu-texto-2: #9A9A94;
-  --menu-linha: #2C2C2A;
-  --menu-ativo: var(--destaque);
-  --menu-divisoria: var(--linha);      /* preto sobre --papel quase não se separa */
+  --papel: #0C1A17;
+  --superficie: #13251F;
+  --superficie-2: #1A3029;
+  --tinta: #F1F2EC;
+  --tinta-2: #A9B9B3;
+  --linha: #2B443C;
+  --acao: #F3C57C;
+  --acao-2: #FFDBA0;
+  --sobre-acao: #221803;
+  --suave: #1F3831;
+  --destaque: #F3C57C;
+  --sobre-destaque: #221803;
+  --ok: #6FD39A;
+  --atencao: #F0C45A;
+  --erro: #FF8F7A;
+  --sobre-tinta-2: #4B5F58;
+  --menu-fundo: #07110F;
+  --menu-texto: #F1F2EC;
+  --menu-texto-2: #A9B9B3;
+  --menu-divisoria: var(--linha);
+  --sombra: 0 14px 40px #00000066;
 }
 
 :root {
   /* ---------- tipografia ---------- */
-  --fonte-display: 'Archivo', 'Arial Narrow', system-ui, sans-serif;
-  --fonte-texto: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --fonte-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --fonte-display: 'Literata', Georgia, serif;
+  --fonte-texto: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fonte-mono: var(--fonte-texto);  /* numeros alinhados com tabular-nums */
 
-  --largura-display: 75%;
-  --peso-display: 800;
-  --peso-h3: 700;
+  --largura-display: 100%;
+  --peso-display: 500;
+  --peso-h3: 600;
   --peso-texto: 400;
   --peso-medio: 500;
-  --tracking-display: -0.02em;
-  --tracking-rotulo: 0.08em;
-  --altura-display: 0.9;
+  --tracking-display: -0.03em;
+  --tracking-rotulo: 0;
+  --altura-display: 1.05;
   --altura-texto: 1.6;
 
   --t-display-xl: clamp(56px, 7vw, 104px);
-  --t-display-l: 64px;
-  --t-display-m: 40px;
+  --t-display-l: clamp(34px, 4.4vw, 56px);
+  --t-display-m: 34px;
   --t-h3: 22px;
-  --t-corpo: 15px;
-  --t-pequeno: 13px;
-  --t-rotulo: 11px;
+  --t-corpo: 16px;
+  --t-pequeno: 14.5px;
+  --t-rotulo: 13.5px;
 
   /* ---------- grade e espaço (múltiplos de 4) ---------- */
   --colunas: 12;
-  --calha: 16px;
-  --margem: 32px;
+  --calha: 18px;
+  --margem: 28px;
   --e-1: 4px;
   --e-2: 8px;
   --e-3: 12px;
@@ -89,30 +93,30 @@
   --e-16: 64px;
 
   /* ---------- forma ---------- */
-  --borda-forte: 1.5px;
+  --borda-forte: 1px;
   --borda-fina: 1px;
-  --barra-ativa: 4px;
-  --canto-card: 6px;
-  --canto-btn: 4px;
+  --barra-ativa: 3px;
+  --canto-card: 18px;
+  --canto-btn: 11px;
   --canto-selo: 999px;
-  --deslocamento-hover: -2px;
+  --deslocamento-hover: 0px;
 
   /* ---------- movimento ---------- */
   --dur-pagina: 180ms;
   --dur-atraso-linha: 60ms;
   --dur-contagem: 600ms;
-  --dur-hover: 120ms;
+  --dur-hover: 200ms;
   --dur-faixa: 40s;
   --distancia-pagina: 16px;
   --curva: cubic-bezier(.2, .8, .2, 1);
 }
 
-/* A sombra dura usa --tinta, por isso é declarada onde o tema muda. */
+
 :root,
-[data-tema] { --sombra-dura: 4px 4px 0 var(--tinta); }
+[data-tema] { --sombra-dura: var(--sombra); }
 
 @media (max-width: 720px) {
-  :root { --margem: 16px; --t-display-l: 48px; }
+  :root { --margem: 16px; }
 }
 
 /* ---------- tipografia: classes ---------- */
@@ -121,7 +125,6 @@
   font-family: var(--fonte-display);
   font-stretch: var(--largura-display);
   font-weight: var(--peso-display);
-  text-transform: uppercase;
   letter-spacing: var(--tracking-display);
   line-height: var(--altura-display);
   overflow-wrap: break-word;
@@ -143,7 +146,6 @@
 }
 .rotulo {
   font-size: var(--t-rotulo);
-  text-transform: uppercase;
   letter-spacing: var(--tracking-rotulo);
   line-height: 1.4;
 }
@@ -159,7 +161,6 @@
   font-size: var(--t-rotulo);
   line-height: 1;
   letter-spacing: var(--tracking-rotulo);
-  text-transform: uppercase;
   white-space: nowrap;
   color: var(--tinta);
 }
@@ -174,18 +175,16 @@
   align-items: center;
   justify-content: center;
   gap: var(--e-2);
-  min-height: 40px;
-  padding: var(--e-2) var(--e-4);
-  border: var(--borda-forte) solid var(--tinta);
+  min-height: 44px;
+  padding: var(--e-2) 20px;
+  border: var(--borda-forte) solid var(--acao);
   border-radius: var(--canto-btn);
-  background: var(--tinta);
-  color: var(--papel);
+  background: var(--acao);
+  color: var(--sobre-acao);
   font-family: var(--fonte-texto);
   font-weight: 600;
   font-size: var(--t-pequeno);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  text-decoration: none;
+    text-decoration: none;
   cursor: pointer;
   transition: transform var(--dur-hover) var(--curva), box-shadow var(--dur-hover) var(--curva);
 }
@@ -202,7 +201,7 @@
 .card {
   background: var(--superficie);
   color: var(--tinta);
-  border: var(--borda-forte) solid var(--tinta);
+  border: var(--borda-forte) solid var(--linha);
   border-radius: var(--canto-card);
   padding: var(--e-6);
   min-width: 0;
@@ -226,10 +225,10 @@ a.card:hover, .card--clicavel:hover {
   padding: var(--e-4);
   background: var(--superficie);
   color: var(--tinta);
-  border: var(--borda-forte) solid var(--tinta);
+  border: var(--borda-forte) solid var(--linha);
   border-radius: var(--canto-card);
 }
-.kpi--tinta { background: var(--tinta); color: var(--papel); }
+.kpi--tinta { background: var(--menu-fundo); border-color: var(--menu-fundo); color: var(--menu-texto); }
 .kpi--destaque { background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque); }
 
 :focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
